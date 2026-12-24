@@ -7,7 +7,7 @@ export const profileData: ProfileData = {
   status: 'Available for Engineering Roles & Projects',
   bio: 'Informatics engineering undergraduate focused on building end-to-end web platforms and mobile applications with resilient architecture, clean code, and Linux-driven workflows.',
   experienceStart: 'Active Developer',
-  avatarUrl: `${import.meta.env.BASE_URL}avatar.svg`,
+  avatarUrl: `${import.meta.env.BASE_URL}photoprofile.jpeg`,
   interests: [
     'Web Architecture',
     'Mobile Systems',
@@ -17,7 +17,7 @@ export const profileData: ProfileData = {
   ],
   contact: {
     email: 'ahmadfauzy0510@gmail.com',
-    github: 'https://github.com/ryhndastra',
+    github: 'https://github.com/AhmadFaujii',
     linkedin: 'https://linkedin.com/in/reyhand-astra',
     location: 'Indonesia'
   }
@@ -338,20 +338,20 @@ export const projectsData: Project[] = [
 
 export const experienceData: ExperienceItem[] = [
   {
-    id: 'edu-widyatama',
-    period: '2023 - Sekarang',
-    role: 'S1 Teknik Informatika',
-    organization: 'Universitas Widyatama (Angkatan 2023)',
+    id: 'edu-unsub',
+    period: '2025 - Sekarang',
+    role: 'S1 Sistem Informasi',
+    organization: 'Universitas Subang (Angkatan 2025)',
     badge: 'Pendidikan Formal',
     category: 'education',
     description:
-      'Menempuh studi sarjana Teknik Informatika dengan pendalaman fundamental ilmu komputer, struktur data, algoritma, rekayasa perangkat lunak, dan mengambil penjurusan spesialisasi Database / Data Analyst.',
+      'Menempuh studi sarjana Sistem Informasi di Universitas Subang dengan pendalaman analisis sistem informasi, pemodelan proses bisnis, manajemen basis data, dan pengembangan aplikasi web serta mobile.',
     highlights: [
-      'Penjurusan Database & Data Analyst',
-      'Pemodelan Data Relasional & Optimasi Query SQL',
-      'Fundamental Rekayasa Perangkat Lunak & Algoritma'
+      'Program Studi S1 Sistem Informasi',
+      'Pemodelan Data Relasional & Manajemen Basis Data',
+      'Analisis Sistem & Pengembangan Perangkat Lunak'
     ],
-    tech: ['Database Systems', 'Data Analysis', 'SQL', 'Algorithms', 'Software Engineering', 'System Design']
+    tech: ['Information Systems', 'Database Systems', 'SQL', 'System Analysis', 'Software Engineering', 'Web & Mobile']
   },
   {
     id: 'exp-dicoding-dbs',
