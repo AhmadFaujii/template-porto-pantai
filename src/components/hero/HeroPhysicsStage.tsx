@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
+import { useState, useRef, useCallback, useImperativeHandle, forwardRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import type { DuckExpression } from './SwimmingDuck';
@@ -279,6 +279,14 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
         }, 800);
       }
     };
+
+    useEffect(() => {
+      const handleReset = () => {
+        setLetters(INITIAL_LETTERS.map((item) => ({ ...item, posX: 0, posY: 0, wobble: 0 })));
+      };
+      window.addEventListener('hero:reset-letters', handleReset);
+      return () => window.removeEventListener('hero:reset-letters', handleReset);
+    }, []);
 
     useImperativeHandle(ref, () => ({
       handleDuckDrop,

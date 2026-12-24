@@ -86,6 +86,7 @@ export const EditorialProfile: React.FC = () => {
   const scrollParallaxRight = useTransform(smoothScroll, [0, 1], [50, -35]);
 
   const handleTriggerFlood = () => {
+    window.dispatchEvent(new CustomEvent('hero:reset-letters'));
     if (floodState !== 'pristine') return;
     setFloodState('flooding');
     setTimeout(() => {
