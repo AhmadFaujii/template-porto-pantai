@@ -24,19 +24,13 @@ export const FilteredProjectDock: React.FC<FilteredProjectDockProps> = ({
   onSelectCategory,
   onSelectProject
 }) => {
-  const [activeProjectId, setActiveProjectId] = useState<string>(projects[0]?.id || 'cimart');
+  const [activeProjectId, setActiveProjectId] = useState<string>(projects[0]?.id || 'veronicafe');
 
   const categories: { id: ProjectCategory; label: string; count: number }[] = [
-    { id: 'all', label: 'Semua Proyek', count: projects.length },
     {
       id: 'fullstack',
       label: 'Full-Stack Web',
       count: projects.filter((p) => p.category === 'fullstack').length
-    },
-    {
-      id: 'mobile',
-      label: 'Aplikasi Mobile',
-      count: projects.filter((p) => p.category === 'mobile').length
     }
   ];
 

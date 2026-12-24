@@ -62,7 +62,6 @@ export interface ProfileData {
   contact: {
     email: string;
     github: string;
-    linkedin: string;
     location: string;
   };
 }

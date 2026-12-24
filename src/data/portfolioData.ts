@@ -18,7 +18,6 @@ export const profileData: ProfileData = {
   contact: {
     email: 'ahmadfauzy0510@gmail.com',
     github: 'https://github.com/AhmadFaujii',
-    linkedin: 'https://linkedin.com/in/reyhand-astra',
     location: 'Indonesia'
   }
 };
@@ -205,133 +204,45 @@ export const techStackData: TechItem[] = [
 
 export const projectsData: Project[] = [
   {
-    id: 'cimart',
-    title: 'CiMart (CibendaMart)',
-    subtitle: 'Rural E-Commerce Platform for Desa Cibenda, Pangandaran',
+    id: 'veronicafe',
+    title: 'Veronicafe',
+    subtitle: 'Web-Based POS & Recipe-Driven Inventory System for Veronicafe',
     category: 'fullstack',
-    summary: 'Platform e-commerce desa yang dibangun atas permintaan Wakil Rektor & Prodi untuk memberdayakan transaksi komoditas sembako, hasil tani, ternak, ikan, dan UMKM warga Desa Cibenda.',
-    description: 'Proyek inisiatif digitalisasi desa yang dimandatkan langsung oleh pimpinan kampus bekerjasama dengan perangkat Desa Cibenda. Platform ini menjembatani produsen desa langsung dengan pembeli regional melalui integrasi peta dan pembayaran terotomatisasi.',
+    summary: 'Aplikasi kasir (POS) dan manajemen inventaris berbasis Laravel yang dirancang untuk operasional Veronicafe, mencakup pengelolaan menu dan akun kasir, pencatatan transaksi dengan cetak struk, serta pengurangan stok bahan baku otomatis berbasis resep.',
+    description: 'Sistem manajemen kasir dan inventaris berbasis web untuk Veronicafe yang dibangun menggunakan Laravel dan MySQL (dikembangkan dan dikelola dengan Git/GitHub). Aplikasi ini mendukung pengelolaan menu dan harga, manajemen akun kasir, pemrosesan pesanan yang terhubung ke pengurangan stok bahan baku otomatis berdasarkan resep dalam transaksi yang aman, pencetakan struk (/struk/{id}), serta ringkasan penjualan dan peringatan stok menipis.',
     architecture: [
-      'Backend monolitik Laravel dengan routing frontend React TypeScript via Inertia.js',
-      'WebSockets untuk sinkronisasi pesanan dan status transaksi real-time',
-      'Firebase Cloud Messaging (FCM) untuk push notification otomatis',
-      'Integrasi Leaflet / OpenStreetMap untuk pemetaan titik pengantaran desa',
-      'Payment gateway Midtrans otomatis dengan otentikasi Google OAuth',
-      'Containerisasi Docker untuk memastikan reliabilitas deployment antar server'
+      'Arsitektur full-stack Laravel (MVC & Blade/Web) dengan basis data relasional MySQL',
+      'Pemrosesan transaksi pesanan dalam database transaction yang aman dan atomik',
+      'Pengurangan stok bahan baku otomatis berbasis resep (recipe-driven inventory deduction)',
+      'Manajemen menu, harga, dan kontrol akun kasir terintegrasi',
+      'Pencetakan struk transaksi langsung melalui rute /struk/{id}',
+      'Ringkasan penjualan operasional dan peringatan stok bahan baku menipis'
     ],
     stack: [
       'Laravel',
-      'Inertia.js',
-      'React',
-      'TypeScript',
+      'PHP',
       'MySQL',
+      'Blade',
       'Tailwind CSS',
-      'Docker',
-      'FCM',
-      'WebSockets',
-      'Leaflet / OSM',
-      'Midtrans',
-      'Google OAuth'
+      'Git',
+      'GitHub'
     ],
     highlights: [
-      'Inisiatif resmi atas penugasan Warek & Prodi Teknik Informatika',
-      'Mendukung komoditas sembako, pertanian, peternakan, perikanan, dan kerajinan',
-      'Sistem pembayaran digital instan dan pemetaan akurat level desa'
+      'Pengurangan stok bahan baku otomatis berdasarkan komposisi resep setiap pesanan',
+      'Manajemen menu, harga, akun kasir, dan ringkasan penjualan dalam satu sistem',
+      'Cetak struk transaksi (/struk/{id}) dan notifikasi peringatan stok menipis'
     ],
-    challenges: 'Dikerjakan dan diarsiteki secara mandiri dari nol hingga tahap produksi karena keterbatasan anggota tim.',
-    role: 'Full-Stack Engineer',
-    demoUrl: 'https://cimart.ryhndastra.site',
-    isPrivateRepo: true,
-    privateRepoReason: 'Repository privat karena hak cipta institusi & kerahasiaan data',
-    imageUrl: `${import.meta.env.BASE_URL}projects/CibendaMart.png`,
+    challenges: 'Menjaga konsistensi pengurangan stok bahan baku berbasis resep secara real-time agar tetap akurat dan bebas race-condition saat transaksi kasir berlangsung.',
+    role: 'Full-Stack Developer',
+    githubUrl: 'https://github.com/AhmadFaujii/projek_veronica',
+    isPrivateRepo: false,
+    imageUrl: `${import.meta.env.BASE_URL}projects/projekveronicafe.png`,
     imageFit: 'cover',
     featured: true,
     metrics: [
-      { label: 'Engineering', value: 'Full-Stack Developer' },
-      { label: 'Architecture', value: 'Laravel Inertia' },
-      { label: 'Payment API', value: 'Midtrans Iris' }
-    ]
-  },
-  {
-    id: 'villanakey',
-    title: 'villaNaKey',
-    subtitle: 'Aplikasi Mobile Booking & Manajemen Reservasi Villa Keluarga',
-    category: 'mobile',
-    summary: 'Aplikasi mobile booking khusus untuk mendukung operasional bisnis hospitality villa pribadi keluarga dengan sinkronisasi kalender real-time tanpa risiko double-booking.',
-    description: 'Dikembangkan sebagai proyek akhir kampus untuk mendigitalisasi pemesanan villa keluarga, mengeliminasi risiko double-booking, dan mempermudah pengecekan jadwal reservasi bagi pengelola dan tamu.',
-    architecture: [
-      'Aplikasi mobile multi-platform dibangun dengan Flutter dan Dart SDK',
-      'Firebase Authentication untuk otentikasi aman pengelola dan tamu',
-      'Cloud Firestore NoSQL real-time database untuk sinkronisasi instan jadwal reservasi',
-      'Komponen custom calendar interaktif dengan highlight tanggal booking aktif'
-    ],
-    stack: [
-      'Flutter',
-      'Dart',
-      'Firebase Auth',
-      'Cloud Firestore',
-      'Mobile Architecture'
-    ],
-    highlights: [
-      'Digunakan langsung pada operasional villa pribadi keluarga',
-      'Sinkronisasi status booking instan tanpa latency',
-      'Kalender interaktif visual untuk kemudahan reservasi tanggal'
-    ],
-    challenges: 'Proyek aplikasi mobile pertama; mempelajari Flutter dan reaktif state management dari nol bersama kelompok di bawah tenggat waktu akademik yang ketat.',
-    role: 'Mobile Developer & Technical Lead',
-    githubUrl: 'https://github.com/ryhndastra/villanakey',
-    isMobileApp: true,
-    demoStatusLabel: 'Aplikasi Mobile Native (Demo/APK on request)',
-    imageUrl: `${import.meta.env.BASE_URL}projects/villa.png`,
-    imageFit: 'contain',
-    featured: true,
-    metrics: [
-      { label: 'Mobile Engine', value: 'Flutter & Dart' },
-      { label: 'Database Sync', value: 'Real-Time NoSQL' },
-      { label: 'State & Cloud', value: 'Firebase Suite' }
-    ]
-  },
-  {
-    id: 'kalorin-ai',
-    title: 'kalorinAi',
-    subtitle: 'Platform Web Nutrisi & Tracking Kalori Berbasis Computer Vision AI',
-    category: 'fullstack',
-    summary: 'Platform pelacak nutrisi cerdas dengan pengenalan citra piring makanan berbasis AI untuk menghitung kalori, makronutrien, serta rekomendasi harian.',
-    description: 'Capstone Project Dicoding CodingCamp 2026 Powered by DBS Foundation yang dikembangkan bersama tim 6 orang (2 Data Analyst, 2 AI Engineer, 2 Fullstack). Fitur mencakup kalkulator BMI, tracking asupan harian, streak, insight AI, dan rekomendasi menu.',
-    architecture: [
-      'Client web modern menggunakan React, Vite, dan Tailwind CSS v4',
-      'Database dan layer data menggunakan Supabase dan Prisma ORM',
-      'Sistem otentikasi aman menggunakan Firebase Auth',
-      'Pipeline computer vision TensorFlow/Keras di backend Python untuk mendeteksi porsi dan nilai gizi (kalori, protein, lemak, karbohidrat)',
-      'Mesin rekomendasi harian adaptif berdasarkan target kalori pengguna'
-    ],
-    stack: [
-      'React',
-      'Vite',
-      'Tailwind CSS v4',
-      'TypeScript',
-      'Supabase',
-      'Prisma ORM',
-      'Firebase Auth',
-      'TensorFlow',
-      'Python'
-    ],
-    highlights: [
-      'Capstone Project Dicoding CodingCamp 2026 Powered by DBS Foundation',
-      'Deteksi citra makanan otomatis untuk kalkulasi makronutrien instan',
-      'Sistem insight harian dan rekomendasi personal berbasis AI'
-    ],
-    challenges: 'Menggarap seluruh arsitektur web dan integrasi API secara mandiri di tengah jadwal padat antara perkuliahan semester aktif dan bootcamp.',
-    role: 'Lead Web Full-Stack Developer',
-    githubUrl: 'https://github.com/ryhndastra/kalorin-ai',
-    demoUrl: 'https://kalorin-ai.vercel.app',
-    imageUrl: `${import.meta.env.BASE_URL}projects/kalorinLogo.png`,
-    imageFit: 'contain',
-    featured: true,
-    metrics: [
-      { label: 'Capstone Team', value: '6 Engineers' },
-      { label: 'AI Inference', value: 'TensorFlow CNN' },
-      { label: 'Web Platform', value: 'React & Vite' }
+      { label: 'Role', value: 'Full-Stack Developer' },
+      { label: 'Architecture', value: 'Laravel & MySQL' },
+      { label: 'Core Feature', value: 'Recipe Stock Deduction' }
     ]
   }
 ];

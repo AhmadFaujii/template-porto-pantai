@@ -98,7 +98,7 @@ const DockStage: React.FC<DockStageProps> = ({
 
 export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ onOpenProject }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('all');
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('fullstack');
   const [localActiveProject, setLocalActiveProject] = useState<Project | null>(null);
 
   const handleSelect = onOpenProject || setLocalActiveProject;
