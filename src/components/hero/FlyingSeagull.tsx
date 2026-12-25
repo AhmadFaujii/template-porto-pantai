@@ -43,10 +43,17 @@ export const FlyingSeagull: React.FC = () => {
   const lastQuipRef = useRef<string>('');
 
   useEffect(() => {
-    let animId: number;
+    let animId: number | null = null;
     let lastTime = performance.now();
+    let isHeroVisible = true;
+    let isRunning = true;
 
     const flightLoop = (currentTime: number) => {
+      if (!isRunning || !isHeroVisible) {
+        animId = null;
+        return;
+      }
+
       const delta = Math.min(0.05, (currentTime - lastTime) / 1000);
       lastTime = currentTime;
 
@@ -85,8 +92,28 @@ export const FlyingSeagull: React.FC = () => {
       animId = requestAnimationFrame(flightLoop);
     };
 
+    const targetEl = document.getElementById('hero') || seagullRef.current;
+    const observer = targetEl
+      ? new IntersectionObserver(
+          (entries) => {
+            isHeroVisible = entries[0]?.isIntersecting ?? true;
+            if (isHeroVisible && !animId && isRunning) {
+              lastTime = performance.now();
+              animId = requestAnimationFrame(flightLoop);
+            }
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+
+    if (observer && targetEl) observer.observe(targetEl);
     animId = requestAnimationFrame(flightLoop);
-    return () => cancelAnimationFrame(animId);
+
+    return () => {
+      isRunning = false;
+      observer?.disconnect();
+      if (animId) cancelAnimationFrame(animId);
+    };
   }, [direction, x]);
 
   useEffect(() => {

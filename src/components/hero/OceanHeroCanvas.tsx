@@ -114,7 +114,7 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
 
       const handleResize = () => {
         if (!canvas) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const rect = canvas.getBoundingClientRect();
         currentWidth = rect.width;
         currentHeight = rect.height;
@@ -277,14 +277,10 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
             continue;
           }
 
-          ctx.save();
           ctx.beginPath();
           ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255, 255, 255, ${d.alpha})`;
-          ctx.shadowColor = '#67e8f9';
-          ctx.shadowBlur = 6;
           ctx.fill();
-          ctx.restore();
         }
 
         animRef.current = requestAnimationFrame(render);

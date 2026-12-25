@@ -6,6 +6,7 @@ import { ProfilePhotoCard } from './ProfilePhotoCard';
 import { ArchitectureStage } from './ArchitectureStage';
 import { FloodActionButton } from './FloodActionButton';
 import { RebuildConstructionOverlay } from './RebuildConstructionOverlay';
+import { scrollToTarget } from '../../hooks/useLenisSmoothScroll';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -21,11 +22,10 @@ const containerVariants: Variants = {
 const perspectiveCardVariants: Variants = {
   hidden: {
     opacity: 0,
-    rotateX: 18,
-    rotateY: -6,
-    scale: 0.91,
-    y: 45,
-    filter: 'blur(5px)'
+    rotateX: 14,
+    rotateY: -4,
+    scale: 0.94,
+    y: 36
   },
   visible: {
     opacity: 1,
@@ -33,7 +33,6 @@ const perspectiveCardVariants: Variants = {
     rotateY: 0,
     scale: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
       type: 'spring' as const,
       stiffness: 170,
@@ -46,15 +45,13 @@ const perspectiveCardVariants: Variants = {
 const headerRevealVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 35,
-    rotateX: 12,
-    filter: 'blur(4px)'
+    y: 28,
+    rotateX: 10
   },
   visible: {
     opacity: 1,
     y: 0,
     rotateX: 0,
-    filter: 'blur(0px)',
     transition: {
       type: 'spring' as const,
       stiffness: 160,
@@ -91,6 +88,7 @@ export const EditorialProfile: React.FC = () => {
     setFloodState('flooding');
     setTimeout(() => {
       setFloodState('flooded');
+      scrollToTarget(0, 0);
     }, 1000);
   };
 

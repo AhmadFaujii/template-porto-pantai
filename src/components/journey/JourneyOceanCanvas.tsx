@@ -46,16 +46,23 @@ export const JourneyOceanCanvas: React.FC = () => {
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    const render = () => {
+    let lastFrameTime = 0;
+
+    const render = (now: number = 0) => {
       if (!isRunning || !isVisible || !ctx || !canvas || currentWidth === 0) {
         animId = null;
         return;
       }
+      if (now - lastFrameTime < 30) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
       const width = currentWidth;
       const height = currentHeight;
 
       ctx.clearRect(0, 0, width, height);
-      time += 0.016;
+      time += 0.032;
 
       // water body 
       const waterGrad = ctx.createLinearGradient(0, 0, 0, height);

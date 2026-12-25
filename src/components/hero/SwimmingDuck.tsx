@@ -118,11 +118,18 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
   useEffect(() => {
     if (isGrabbed || isWaddling) return;
 
-    let animId: number;
+    let animId: number | null = null;
     let lastTime = performance.now();
     let lastCollisionCheck = 0;
+    let isHeroVisible = true;
+    let isRunning = true;
 
     const swimLoop = (currentTime: number) => {
+      if (!isRunning || !isHeroVisible) {
+        animId = null;
+        return;
+      }
+
       const delta = Math.min(0.05, (currentTime - lastTime) / 1000);
       lastTime = currentTime;
 
@@ -149,8 +156,28 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
       animId = requestAnimationFrame(swimLoop);
     };
 
+    const targetEl = document.getElementById('hero') || duckRef.current;
+    const observer = targetEl
+      ? new IntersectionObserver(
+          (entries) => {
+            isHeroVisible = entries[0]?.isIntersecting ?? true;
+            if (isHeroVisible && !animId && isRunning) {
+              lastTime = performance.now();
+              animId = requestAnimationFrame(swimLoop);
+            }
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+
+    if (observer && targetEl) observer.observe(targetEl);
     animId = requestAnimationFrame(swimLoop);
-    return () => cancelAnimationFrame(animId);
+
+    return () => {
+      isRunning = false;
+      observer?.disconnect();
+      if (animId) cancelAnimationFrame(animId);
+    };
   }, [isGrabbed, isWaddling, onDuckSwim, x]);
 
   // moving upward back into shallow water

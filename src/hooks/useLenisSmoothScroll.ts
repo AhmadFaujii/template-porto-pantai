@@ -52,7 +52,7 @@ export function useLenisSmoothScroll(): void {
   useEffect(() => {
     // Ultra-fluid lerp interpolation for natural, buttery smooth scroll
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.12,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
       smoothWheel: true,

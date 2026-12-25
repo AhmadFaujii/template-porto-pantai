@@ -70,10 +70,17 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
   }));
 
   useEffect(() => {
-    let animId: number;
+    let animId: number | null = null;
     let lastTime = performance.now();
+    let isHeroVisible = true;
+    let isRunning = true;
 
     const scuttleLoop = (currentTime: number) => {
+      if (!isRunning || !isHeroVisible) {
+        animId = null;
+        return;
+      }
+
       const delta = Math.min(0.05, (currentTime - lastTime) / 1000);
       lastTime = currentTime;
 
@@ -93,8 +100,28 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
       animId = requestAnimationFrame(scuttleLoop);
     };
 
+    const targetEl = document.getElementById('hero') || crabRef.current;
+    const observer = targetEl
+      ? new IntersectionObserver(
+          (entries) => {
+            isHeroVisible = entries[0]?.isIntersecting ?? true;
+            if (isHeroVisible && !animId && isRunning) {
+              lastTime = performance.now();
+              animId = requestAnimationFrame(scuttleLoop);
+            }
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+
+    if (observer && targetEl) observer.observe(targetEl);
     animId = requestAnimationFrame(scuttleLoop);
-    return () => cancelAnimationFrame(animId);
+
+    return () => {
+      isRunning = false;
+      observer?.disconnect();
+      if (animId) cancelAnimationFrame(animId);
+    };
   }, [x]);
 
   useEffect(() => {
