@@ -65,6 +65,7 @@ export const EditorialProfile: React.FC = () => {
 
   // Flood & Rebuild State Machine
   const [floodState, setFloodState] = useState<'pristine' | 'flooding' | 'flooded' | 'rebuilding'>('pristine');
+  const [isCardsFlooded, setIsCardsFlooded] = useState<boolean>(false);
   const [rebuildProgress, setRebuildProgress] = useState<number>(0);
 
   const { scrollYProgress } = useScroll({
@@ -86,13 +87,17 @@ export const EditorialProfile: React.FC = () => {
     if (floodState !== 'pristine') return;
     setFloodState('flooding');
     setTimeout(() => {
+      setIsCardsFlooded(true);
+    }, 450);
+    setTimeout(() => {
       setFloodState('flooded');
-    }, 1600);
+    }, 1700);
   };
 
   const handleTriggerRebuild = () => {
     if (floodState !== 'flooded') return;
     window.dispatchEvent(new CustomEvent('hero:reset-letters'));
+    setIsCardsFlooded(false);
     setRebuildProgress(0);
     setFloodState('rebuilding');
   };
@@ -123,7 +128,7 @@ export const EditorialProfile: React.FC = () => {
     return () => clearInterval(interval);
   }, [floodState]);
 
-  const isFlooded = floodState === 'flooded' || floodState === 'flooding';
+  const isFlooded = isCardsFlooded;
 
   return (
     <section

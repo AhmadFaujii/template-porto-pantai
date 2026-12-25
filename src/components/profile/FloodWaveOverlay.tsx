@@ -14,13 +14,14 @@ export const FloodWaveOverlay: React.FC<FloodWaveOverlayProps> = ({ isFlooding }
   return createPortal(
     <AnimatePresence>
       {isFlooding && (
-        <div className="fixed inset-0 z-[95] pointer-events-none overflow-hidden select-none">
+        <div className="fixed inset-0 z-[9999] pointer-events-none overflow-hidden select-none">
           <motion.div
-            initial={{ x: '-105%' }}
-            animate={{ x: '110%' }}
+            initial={{ x: '-140vw' }}
+            animate={{ x: '110vw' }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.6, ease: [0.25, 0.9, 0.35, 1] }}
-            className="absolute inset-y-0 left-0 w-[135%] pointer-events-none flex items-center overflow-visible"
+            transition={{ duration: 1.65, ease: [0.22, 0.85, 0.35, 1] }}
+            style={{ willChange: 'transform', transform: 'translateZ(0)' }}
+            className="absolute inset-y-0 left-0 w-[140vw] pointer-events-none flex items-center overflow-visible"
           >
             {/* ocean wave */}
             <div className="relative w-full h-full">
@@ -29,7 +30,7 @@ export const FloodWaveOverlay: React.FC<FloodWaveOverlayProps> = ({ isFlooding }
                 fill="none"
                 preserveAspectRatio="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full drop-shadow-[0_0_35px_rgba(2,88,122,0.6)]"
+                className="w-full h-full"
               >
                 <defs>
                   <linearGradient id="deepWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -81,22 +82,22 @@ export const FloodWaveOverlay: React.FC<FloodWaveOverlayProps> = ({ isFlooding }
                 <circle cx="935" cy="870" r="16" fill="#ffffff" opacity="0.9" />
               </svg>
 
-              <div className="absolute right-0 inset-y-0 w-36 overflow-visible pointer-events-none">
-                {[...Array(28)].map((_, i) => (
+              <div className="absolute right-0 inset-y-0 w-28 overflow-visible pointer-events-none">
+                {[...Array(10)].map((_, i) => (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, x: 0, y: (i * 32) % 850 }}
+                    initial={{ opacity: 0, x: 0, y: (i * 80) % 850 }}
                     animate={{
                       opacity: [0, 1, 0],
-                      x: [0, 50 + (i * 9) % 70],
-                      y: [((i * 32) % 850), ((i * 32) % 850) + ((i % 2 === 0 ? -35 : 35))]
+                      x: [0, 40 + (i * 7) % 50],
+                      y: [((i * 80) % 850), ((i * 80) % 850) + ((i % 2 === 0 ? -30 : 30))]
                     }}
                     transition={{
                       duration: 0.7,
                       repeat: Infinity,
-                      delay: (i * 0.035) % 1.1
+                      delay: (i * 0.08) % 0.8
                     }}
-                    className="absolute w-3.5 h-3.5 rounded-full bg-white shadow-lg blur-[0.4px]"
+                    className="absolute w-3.5 h-3.5 rounded-full bg-white shadow-md"
                   />
                 ))}
               </div>
