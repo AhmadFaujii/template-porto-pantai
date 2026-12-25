@@ -83,17 +83,16 @@ export const EditorialProfile: React.FC = () => {
   const scrollParallaxRight = useTransform(smoothScroll, [0, 1], [50, -35]);
 
   const handleTriggerFlood = () => {
-    window.dispatchEvent(new CustomEvent('hero:reset-letters'));
     if (floodState !== 'pristine') return;
     setFloodState('flooding');
     setTimeout(() => {
       setFloodState('flooded');
-      scrollToTarget(0, 0);
-    }, 1000);
+    }, 1600);
   };
 
   const handleTriggerRebuild = () => {
     if (floodState !== 'flooded') return;
+    window.dispatchEvent(new CustomEvent('hero:reset-letters'));
     setRebuildProgress(0);
     setFloodState('rebuilding');
   };
@@ -114,6 +113,7 @@ export const EditorialProfile: React.FC = () => {
         setTimeout(() => {
           setFloodState('pristine');
           setRebuildProgress(0);
+          scrollToTarget(0, 0);
         }, 300);
       } else {
         setRebuildProgress(Math.floor(currentVal));

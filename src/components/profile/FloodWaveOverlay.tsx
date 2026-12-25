@@ -8,7 +8,6 @@ interface FloodWaveOverlayProps {
 
 export const FloodWaveOverlay: React.FC<FloodWaveOverlayProps> = ({ isFlooding }) => {
   const [mounted] = useState(() => typeof document !== 'undefined');
-  const isMobile = typeof window !== 'undefined' ? window.innerWidth < 640 : false;
 
   if (!mounted || typeof document === 'undefined') return null;
 
@@ -17,11 +16,11 @@ export const FloodWaveOverlay: React.FC<FloodWaveOverlayProps> = ({ isFlooding }
       {isFlooding && (
         <div className="fixed inset-0 z-[95] pointer-events-none overflow-hidden select-none">
           <motion.div
-            initial={{ x: '-130%' }}
-            animate={{ x: '135%' }}
+            initial={{ x: '-105%' }}
+            animate={{ x: '110%' }}
             exit={{ opacity: 0 }}
-            transition={{ duration: isMobile ? 2.0 : 3.0, ease: [0.25, 0.9, 0.35, 1] }}
-            className="absolute inset-y-0 w-[175%] sm:w-[135%] pointer-events-none flex items-center overflow-visible"
+            transition={{ duration: 1.6, ease: [0.25, 0.9, 0.35, 1] }}
+            className="absolute inset-y-0 left-0 w-[135%] pointer-events-none flex items-center overflow-visible"
           >
             {/* ocean wave */}
             <div className="relative w-full h-full">
